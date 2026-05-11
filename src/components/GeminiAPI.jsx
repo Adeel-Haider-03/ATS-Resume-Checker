@@ -20,7 +20,7 @@ function GeminiAPI({ ResumeKeywords, JobDesc }) {
 
     try {
       const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API);
-      const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+      const model = genAI.getGenerativeModel({ model: 'gemini-3.1-flash-lite-preview' });
 
       const prompt = `This is the resume: ${ResumeKeywords} and this is the job description: ${JobDesc}. Please provide an ATS score out of 100 and suggestions for improvement.`;
 
