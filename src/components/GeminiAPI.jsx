@@ -22,7 +22,7 @@ function GeminiAPI({ ResumeKeywords, JobDesc }) {
       const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API);
       const model = genAI.getGenerativeModel({ model: 'gemini-3.1-flash-lite-preview' });
 
-      const prompt = `This is the resume: ${ResumeKeywords} and this is the job description: ${JobDesc}. Please provide an ATS score out of 100 and suggestions for improvement.`;
+      const prompt = `This is the resume: ${ResumeKeywords} and this is the job description: ${JobDesc}. Please provide an ATS score out of 100 and suggestions for improvement.no extra question in the last like AI does.`;
 
       const result = await model.generateContent(prompt);
       setResponse(result.response.text());
