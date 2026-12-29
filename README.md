@@ -38,14 +38,22 @@ To install and run the project locally:
    npm install
    
 
-4. Set up environment variables by creating a `.env` file in the root of the project:
+4. Create a `.env` file in the root of the project:
 
-   GOOGLE_API_KEY=<your_google_api_key>
+   GEMINI_API_KEY=<your_gemini_api_key>
+
+   Don't add a `VITE_` prefix. Vite puts `VITE_` variables into the public browser code.
    
 
 5. Start the development server:
   
-   npm run dev
+   npx vercel dev
+
+   This runs the frontend and the `api/analyze` function together. `npm run dev` runs only the frontend.
+
+## Deployment
+
+Set `GEMINI_API_KEY` in the Vercel project's environment variables, then redeploy.
 
 ## Usage
 
