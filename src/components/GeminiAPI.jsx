@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { GoogleGenerativeAI } from '@google/generative-ai';
 import ReactMarkdown from 'react-markdown'; // Import the ReactMarkdown component
 import './GeminiAPI.css';
 
@@ -19,15 +18,18 @@ function GeminiAPI({ ResumeKeywords, JobDesc }) {
     setError('');
 
     try {
-      const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API);
-      const model = genAI.getGenerativeModel({ model: 'gemini-3.1-flash-lite-preview' });
+      const res = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ resume: ResumeKeywords, jobDescription: JobDesc }),
+      });
+      const data = await res.json().catch(() => ({}));
 
-      const prompt = `This is the resume: ${ResumeKeywords} and this is the job description: ${JobDesc}. Please provide an ATS score out of 100 and suggestions for improvement.no extra question in the last like AI does.`;
-
-      const result = await model.generateContent(prompt);
-      setResponse(result.response.text());
-     // console.log(result.response.text());
-
+      if (!res.ok || !data.analysis) {
+        setError(data.error || 'An error occurred while fetching the response. Please try again later.');
+        return;
+      }
+      setResponse(data.analysis);
     } catch (error) {
       console.error('Error:', error);
       setError('An error occurred while fetching the response. Please try again later.');
